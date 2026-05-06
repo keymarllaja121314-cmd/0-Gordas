@@ -1,0 +1,103 @@
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>0 Gordas</title>
+
+<style>
+  body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+    overflow: hidden;
+  }
+
+  input, button{
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  #meme{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(0, 0, 0);
+    justify-content: center;
+    align-items: center;
+  }
+
+  #meme img{
+    width: 500px;
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  /* ENTRADA */
+  .animar img{
+    animation: aparecer 1s ease forwards, girar 2s linear infinite;
+  }
+
+  @keyframes aparecer{
+    0%{
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    100%{
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* GIRO TIPO DISCO */
+  @keyframes girar{
+    from{
+      transform: rotate(0deg);
+    }
+    to{
+      transform: rotate(360deg);
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<h2>Ingresa tu peso</h2>
+
+<input type="number" id="peso" placeholder="Ej: 80">
+<button onclick="verificar()">Calcular</button>
+
+<div id="meme">
+  <!-- CAMBIA TU IMAGEN -->
+  <img src="meme.png" id="imgMeme">
+</div>
+
+<!-- 🎵 AUDIO -->
+<audio id="audioMeme" src="meme.mp4"></audio>
+
+<script>
+function verificar(){
+  let peso = document.getElementById("peso").value;
+  let meme = document.getElementById("meme");
+  let audio = document.getElementById("audioMeme");
+
+  if(peso > 60){
+    meme.style.display = "flex";
+
+    meme.classList.remove("animar");
+    void meme.offsetWidth;
+    meme.classList.add("animar");
+
+    audio.currentTime = 0;
+    audio.play();
+  } else {
+    meme.style.display = "none";
+    audio.pause();
+  }
+}
+</script>
+
+</body>
+</html>
